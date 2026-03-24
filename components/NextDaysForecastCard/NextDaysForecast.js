@@ -8,18 +8,24 @@ import { StyleSheet } from 'react-native';
 import { Image, View, Text } from 'react-native';
 
 export default function NextDaysForecastCard({ weather }) {
+
 	const nextDaysForecast = weather.daily.map((day) => {
-		return {
-			name: getWeekDay(day.dt),
-			icon: iconsDictionary[day.weather[0].icon] || iconsDictionary['02d'],
-			precipitation:
-				roundRainPercentage(day['pop']) !== 0
-					? `${roundRainPercentage(day['pop'])}%`
-					: '',
-			maxTemp: `${Math.round(day.temp.max)}°`,
-			minTemp: `${Math.round(day.temp.min)}°`,
-		};
-	});
+    // NaN မဖြစ်အောင် Fallback value (0) တွေ ကြိုထည့်ထားခြင်း
+    const popValue = day.pop || 0; 
+    const max = day?.temp?.max ?? day?.max ?? 0; // API Structure နှစ်မျိုးလုံးအတွက်
+    const min = day?.temp?.min ?? day?.min ?? 0;
+
+    return {
+        name: getWeekDay(day.dt),
+        icon: iconsDictionary[day.weather?.[0]?.icon] || iconsDictionary['02d'],
+        precipitation:
+            roundRainPercentage(popValue) !== 0
+                ? `${roundRainPercentage(popValue)}%`
+                : '',
+        maxTemp: `${Math.round(max)}°`,
+        minTemp: `${Math.round(min)}°`,
+    };
+});
 
 	const nextDaysForecastArr = nextDaysForecast.slice(1);
 

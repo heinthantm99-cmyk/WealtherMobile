@@ -24,7 +24,6 @@ function useWeatherData(lat, long) {
       const response = await fetch(url);
       const data = await response.json();
       if (response.ok) {
-		
         const formattedData = {
           current: {
             temp: data.main.temp || 0,
@@ -38,8 +37,16 @@ function useWeatherData(lat, long) {
             sunrise: data.sys.sunrise,
             sunset: data.sys.sunset,
             uvi: 0,
+            pop: 0,
           },
-          hourly: [data],
+          hourly: [
+            {
+              dt: data.dt,
+              temp: data.main.temp, // UI က item.temp လို့ ခေါ်နိုင်အောင် property ပြင်ပေးခြင်း
+              weather: data.weather,
+              pop: 0,
+            },
+          ],
           daily: [
             {
               // H:NaN L:NaN ပျောက်အောင် ဒီ structure အတိုင်း ထည့်ပေးပါ
